@@ -1,70 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Snow Bot V8</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#050914">
+<meta name="description" content="Snow Bot V10: mais de 1.000 comandos, IA, RPG, moderação, downloads e recursos VIP.">
+<title>Snow Bot V10 — Mais de 1.000 comandos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
-body{background:#050914;color:#fff;background-image:radial-gradient(circle at top,#1e90ff22,transparent 40%),radial-gradient(circle at bottom,#00d4ff22,transparent 45%)}
-header{padding:90px 20px;text-align:center}
-h1{font-size:64px;background:linear-gradient(90deg,#00d4ff,#3b82f6,#7dd3fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-p.sub{max-width:760px;margin:18px auto;color:#d6e6ff;font-size:20px}
-.badges{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:30px 0}
-.badge{padding:10px 18px;border:1px solid #1f4cff;border-radius:999px;background:#0d1528}
-.btn{display:inline-block;padding:15px 30px;border-radius:14px;text-decoration:none;color:#fff;background:linear-gradient(90deg,#0066ff,#00cfff);margin:8px;font-weight:700}
-section{padding:70px 8%}
-.title{text-align:center;color:#7dd3fc;font-size:34px;margin-bottom:35px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
-.card{background:#0d1528;border:1px solid #1d4ed8;border-radius:18px;padding:24px}
-.card h3{color:#8be6ff;margin-bottom:10px}
-.price{font-size:30px;font-weight:800;color:#00d4ff;margin:14px 0}
-footer{text-align:center;padding:40px;background:#08101d;color:#9cc7ff}
+:root{color-scheme:dark;--bg:#050914;--panel:#0d192c;--panel2:#101f36;--text:#f5f9ff;--muted:#c0cde0;--blue:#168bff;--cyan:#27d8ff;--line:rgba(111,174,255,.24);--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;min-width:320px;background:radial-gradient(ellipse at 15% 0%,#007bff2b,transparent 38rem),radial-gradient(ellipse at 95% 35%,#00e5ff17,transparent 32rem),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}a{color:inherit}a:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:4px;border-radius:8px}.skip{position:absolute;top:8px;left:8px;z-index:20;padding:12px;background:white;color:#001326;transform:translateY(-160%)}.skip:focus{transform:none}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+.top{position:sticky;top:0;z-index:10;background:#050914eF;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;letter-spacing:-.04em}.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#001326;font-size:22px}.links{display:flex;gap:24px}.links a{font-size:13px;font-weight:700;color:var(--muted);text-decoration:none}.links a:hover{color:white}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:46px;padding:11px 19px;border-radius:13px;background:linear-gradient(100deg,#0877ed,#09bde9);color:#001321;font-weight:900;text-decoration:none;transition:transform .18s,filter .18s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.alt{background:#ffffff0c;border:1px solid var(--line);color:var(--text)}.navbtn{min-height:40px;padding:8px 14px;font-size:12px}
+.hero{text-align:center;padding:84px 0 70px}.eyebrow,.tag{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid #27d8ff55;border-radius:999px;background:#0099ff16;color:#a0edff;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(42px,8vw,82px);line-height:1;letter-spacing:-.075em;margin:22px auto 0;font-weight:900}.grad{background:linear-gradient(100deg,#fff 5%,#77dfff 48%,#168bff 90%);background-clip:text;-webkit-background-clip:text;color:transparent}.lead{max-width:720px;margin:22px auto 0;color:var(--muted);font-size:clamp(15px,2.2vw,19px)}.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:850px;margin:45px auto 0}.stat,.card{border:1px solid var(--line);background:linear-gradient(145deg,#101d33f5,#081120f5);border-radius:20px;box-shadow:0 18px 55px #0004}.stat{padding:16px 10px}.stat strong{display:block;color:#8deaff;font-size:clamp(22px,3vw,30px);line-height:1.2}.stat span{font-size:12px;color:var(--muted);font-weight:700}
+section{padding:64px 0}.head{text-align:center;max-width:720px;margin:0 auto 32px}.kicker{font-size:11px;color:#70ddff;font-weight:900;letter-spacing:.15em;text-transform:uppercase}h2{font-size:clamp(29px,5vw,43px);line-height:1.12;letter-spacing:-.05em;margin:8px 0 10px}.head p,.card p{color:var(--muted)}.head p{margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:23px;min-width:0}.ico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;margin-bottom:15px;background:#00aeff1f;border:1px solid #27d8ff33;font-size:22px}.card h3{font-size:18px;margin:0 0 8px}.card p{font-size:14px;margin:0}.banner{margin-top:18px;padding:23px;border:1px solid #27d8ff55;border-radius:20px;background:linear-gradient(110deg,#0077ed2b,#0a182ce8);display:flex;align-items:center;justify-content:space-between;gap:18px}.banner strong{font-size:18px}.banner p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}.plan{display:flex;flex-direction:column}.plan.featured{border-color:#27d8ff99;box-shadow:0 0 0 1px #27d8ff20,0 18px 55px #0005}.plan .tag{align-self:flex-start;margin-bottom:12px;font-size:10px}.price{font-size:35px;line-height:1.2;font-weight:900;letter-spacing:-.055em;margin:8px 0 2px}.period{font-size:13px;color:var(--muted)}ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:8px}li{font-size:13px;color:#dce8f8}li:before{content:"✓";color:#62e6a5;font-weight:900;margin-right:8px}.plan .btn{width:100%;margin-top:auto}.note{max-width:850px;margin:20px auto 0;text-align:center;color:var(--muted);font-size:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.num{font-size:11px;color:#70ddff;font-weight:900;letter-spacing:.12em}.faq{max-width:850px;margin:auto;display:grid;gap:10px}details{padding:17px 19px;border:1px solid var(--line);border-radius:15px;background:#0c192cbf}summary{cursor:pointer;font-weight:800}details p{margin:12px 0 0;color:var(--muted);font-size:14px}.final{padding:40px 22px;border:1px solid var(--line);border-radius:25px;text-align:center;background:linear-gradient(120deg,#0077ed2b,#a855f71a)}.final p{color:var(--muted);max-width:570px;margin:10px auto 22px}
+footer{padding:32px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;align-items:center;gap:20px}.foot strong{color:white}.footlinks{display:flex;flex-wrap:wrap;gap:16px}.footlinks a{color:var(--muted);text-decoration:none}
+@media(max-width:800px){.links{display:none}.grid{grid-template-columns:repeat(2,1fr)}.plans{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}}
+@media(max-width:560px){.wrap{width:calc(100% - 28px)}nav{min-height:62px}.brand{font-size:14px}.navbtn{padding:8px 10px;font-size:11px}.hero{padding:52px 0 42px}h1{font-size:clamp(39px,13vw,58px)}.lead{font-size:15px}.actions{display:grid;grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr);gap:9px;margin-top:30px}.stat{padding:14px 8px}section{padding:47px 0}.head{margin-bottom:24px}.grid,.plans{grid-template-columns:1fr}.card{padding:20px}.banner{align-items:stretch;flex-direction:column}.banner .btn{width:100%}.foot{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<header>
-<h1>❄️ SNOW BOT V8</h1>
-<p class="sub">600 comandos • IA • Self-Healing • RPG • Moderação • Downloads • Ferramentas profissionais</p>
-<div class="badges">
-<div class="badge">🤖 600 Comandos</div>
-<div class="badge">🧠 IA</div>
-<div class="badge">🛡️ Self-Healing</div>
-<div class="badge">🎮 RPG</div>
-<div class="badge">⚡ Atualizações Frequentes</div>
-</div>
-<a class="btn" href="https://wa.me/5514991023986">Comprar</a>
-<a class="btn" href="https://chat.whatsapp.com/IY3kTRolPtD62Yttjaf84g?mode=gi_t">Comunidade</a>
-</header>
-
-<section>
-<h2 class="title">Recursos</h2>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="top"><nav class="wrap" aria-label="Navegação principal">
+<a class="brand" href="#" aria-label="Snow Bot, início"><span class="mark" aria-hidden="true">❄</span><span>SNOW BOT <span style="color:#69ddff">V10</span></span></a>
+<div class="links"><a href="#recursos">Recursos</a><a href="#planos">Planos</a><a href="#contratar">Como contratar</a><a href="#duvidas">Dúvidas</a></div>
+<a class="btn navbtn" href="https://wa.me/5514991023986?text=Ol%C3%A1!%20Quero%20conhecer%20os%20planos%20do%20Snow%20Bot%20V10." target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+</nav></div>
+<main id="conteudo">
+<header class="hero"><div class="wrap">
+<div class="eyebrow">✦ Uma nova geração do Snow Bot</div>
+<h1>Mais possibilidades.<br><span class="grad">Mais de 1.000 comandos.</span></h1>
+<p class="lead">Conheça o Snow Bot V10: IA, RPG, moderação, downloads, ferramentas VIP e recursos para deixar seus grupos mais completos.</p>
+<div class="actions"><a class="btn" href="#planos">Conhecer os planos →</a><a class="btn alt" href="https://chat.whatsapp.com/IY3kTRolPtD62Yttjaf84g?mode=gi_t" target="_blank" rel="noopener noreferrer">Entrar na comunidade</a></div>
+<div class="stats" aria-label="Destaques do Snow Bot"><div class="stat"><strong>1.000+</strong><span>comandos</span></div><div class="stat"><strong>IA</strong><span>recursos inteligentes</span></div><div class="stat"><strong>VIP</strong><span>recursos premium</span></div><div class="stat"><strong>V10</strong><span>nova geração</span></div></div>
+</div></header>
+<section id="recursos"><div class="wrap">
+<div class="head"><div class="kicker">Tudo em um só bot</div><h2>Recursos para diferentes momentos</h2><p>Uma coleção de ferramentas, entretenimento e administração para grupos e conversas.</p></div>
 <div class="grid">
-<div class="card"><h3>🧠 Inteligência Artificial</h3><p>Geração de texto, imagens, OCR, TTS, programação, explicações e automações.</p></div>
-<div class="card"><h3>🛡️ Moderação</h3><p>AntiLink, AntiSpam, AntiBot, AntiPorn, TempBan, AntiLista, AntiMenção e dezenas de proteções.</p></div>
-<div class="card"><h3>🚀 Self-Healing</h3><p>Sistema de recuperação automática com backups, validação e correções assistidas por IA.</p></div>
-<div class="card"><h3>📥 Ferramentas</h3><p>Instagram, TikTok, GitHub, Spotify, Reddit, Steam, MediaFire, QR Code, OCR e muito mais.</p></div>
+<article class="card"><div class="ico" aria-hidden="true">🧠</div><h3>Inteligência artificial</h3><p>Ferramentas de IA para texto, imagens, programação, explicações, resumos e tarefas criativas.</p></article>
+<article class="card"><div class="ico" aria-hidden="true">🛡️</div><h3>Moderação e proteção</h3><p>Administração, anti-link, anti-spam, anti-flood e controles para organizar grupos.</p></article>
+<article class="card"><div class="ico" aria-hidden="true">🎮</div><h3>RPG e brincadeiras</h3><p>Jogos, rankings, interações, dinâmicas e sistemas para movimentar a comunidade.</p></article>
+<article class="card"><div class="ico" aria-hidden="true">📥</div><h3>Downloads e mídia</h3><p>Integrações e ferramentas para trabalhar com conteúdos de plataformas e arquivos compatíveis.</p></article>
+<article class="card"><div class="ico" aria-hidden="true">⭐</div><h3>Recursos VIP</h3><p>Comandos e funcionalidades adicionais disponíveis nos planos premium.</p></article>
+<article class="card"><div class="ico" aria-hidden="true">🧰</div><h3>Utilidades</h3><p>Ferramentas variadas para facilitar tarefas do dia a dia diretamente pelo WhatsApp.</p></article>
 </div>
-</section>
-
-<section>
-<h2 class="title">Planos</h2>
-<div class="grid">
-<div class="card"><h3>🧊 Teste</h3><div class="price">R$5</div><p>24 horas.</p></div>
-<div class="card"><h3>📅 Semanal</h3><div class="price">R$20</div><p>7 dias.</p></div>
-<div class="card"><h3>📆 Mensal</h3><div class="price">R$35</div><p>30 dias.</p></div>
-<div class="card"><h3>👤 VIP Privado</h3><div class="price">R$20</div><p>Mensal • Anual R$85</p></div>
-<div class="card"><h3>👥 VIP Grupo</h3><div class="price">R$25</div><p>Mensal • Anual R$100</p></div>
-<div class="card"><h3>👑 Plano Dono</h3><div class="price">R$50</div><p>Mensal • Anual R$200</p></div>
-<div class="card"><h3>⭐ Anual Vip</h3><div class="price">R$250</div><p>Acesso permanente + todas as futuras atualizações.</p></div>
-</div>
-</section>
-
-<footer>
-<strong>Snow Bot V8</strong><br>
-Powered by Zyntra • 600 comandos
-</footer>
-</body>
-</html>
-
+<div class="banner"><div><strong>Snow Bot V10 — evolução contínua</strong><p>Mais de 1.000 comandos e novas melhorias adicionadas ao longo das atualizações.</p></div><a class="btn" href="https://wa.me/5514991023986?text=Quero%20saber%20mais%20sobre%20os%20recursos%20do%20Snow%20Bot.">Saiba mais</a></div>
+</div></section>
+<section id="planos"><div class="wrap">
+<div class="head"><div class="kicker">Escolha seu acesso</div><h2>Planos e valores</h2><p>Confira as opções e fale com o suporte para contratar.</p></div>
+<div class="plans">
+<article class="card plan"><span class="tag">Comece por aqui</span><h3>🧊 Teste</h3><div class="price">R$ 5,00</div><div class="period">Acesso por 24 horas</div><ul><li>Aluguel do bot para grupo</li><li>Ideal para conhecer os recursos</li></ul><a class="btn alt" href="https://wa.me/5514991023986?text=Quero%20o%20Teste%20de%2024h%20do%20Snow%20Bot.">Quero o teste</a></article>
+<article class="card plan"><h3>📅 Semanal</h3><div class="price">R$ 20,00</div><div class="period">Acesso por 7 dias</div><ul><li>Aluguel do bot para grupo</li><li>Recursos do Snow Bot</li></ul><a class="btn alt" href="https://wa.me/5514991023986?text=Quero%20o%20plano%20Semanal%20do%20Snow%20Bot.">Quero o semanal</a></article>
+<article class="card plan featured"><span class="tag">Mais escolhido</span><h3>📆 Mensal</h3><div class="price">R$ 35,00</div><div class="period">Acesso por 30 dias</div><ul><li>Aluguel do bot para grupo</li><li>Recursos do Snow Bot</li><li>Atualizações durante o acesso</li></ul><a class="btn" href="https://wa.me/5514991023986?text=Quero%20o%20plano%20Mensal%20do%20Snow%20Bot.">Quero o mensal</a></article>
+<article class="card plan"><h3>💎 VIP Grupo Mensal</h3><div class="price">R$ 55,00</div><div class="period">Acesso por mês</div><ul><li>Recursos premium VIP</li><li>Comandos VIP para grupo</li></ul><a class="btn alt" href="https://wa.me/5514991023986?text=Quero%20o%20VIP%20Grupo%20Mensal.">Quero o VIP mensal</a></article>
+<article class="card plan"><h3>💎 VIP Grupo Anual</h3><div class="price">R$ 550,00</div><div class="period">Acesso por 1 ano</div><ul><li>Recursos premium VIP</li><li>Comandos VIP para grupo</li></ul><a class="btn alt" href="https://wa.me/5514991023986?text=Quero%20o%20VIP%20Grupo%20Anual.">Quero o VIP anual</a></article>
+<article class="card plan"><h3>👑 Dono Mensal</h3><div class="price">R$ 50,00</div><div class="period">Acesso por mês</div><ul><li>Recursos do plano Dono</li><li>Comandos de Dono permitidos</li><li>Recursos VIP incluídos</li></ul><a class="btn alt" href="https://wa.me/5514991023986?text=Quero%20o%20Plano%20Dono%20Mensal.">Quero o Dono mensal</a></article>
+<article class="card plan featured"><span class="tag">Acesso anual</span><h3>👑 Dono Anual</h3><div class="price">R$ 200,00</div><div class="period">Acesso por 1 ano</div><ul><li>Recursos do plano Dono</li><li>Comandos permitidos, exceto os avançados</li><li>Recursos VIP incluídos</li><li>Uso conforme as regras de grupos alugados</li></ul><a class="btn" href="https://wa.me/5514991023986?text=Quero%20o%20Plano%20Dono%20Anual.">Quero o Dono anual</a></article>
+<article class="card plan"><span class="tag">Oferta especial</span><h3>⭐ Anual Grupo</h3><div class="price">R$ 260,00</div><div class="period">Consulte as condições de ativação</div><ul><li>Acesso vitalício, conforme a oferta informada</li><li>Futuras atualizações</li><li>Recursos VIP</li><li>Prioridade no suporte</li></ul><a class="btn alt" href="https://wa.me/5514991023986?text=Quero%20informa%C3%A7%C3%B5es%20sobre%20o%20Plano%20Anual%20Grupo%20de%20R%24%20260.">Consultar oferta</a></article>
+</div><p class="note">Os recursos podem variar conforme o plano. Confirme com o suporte as permissões, condições e disponibilidade antes do pagamento.</p>
+</div></section>
+<section id="contratar"><div class="wrap"><div class="head"><div class="kicker">Contratação simples</div><h2>Como contratar</h2><p>Pagamento via Pix e ativação manual pelo atendimento oficial.</p></div>
+<div class="steps"><article class="card"><div class="num">PASSO 01</div><h3>Escolha seu plano</h3><p>Veja os valores e selecione a opção que atende ao que você precisa.</p></article><article class="card"><div class="num">PASSO 02</div><h3>Fale com o suporte</h3><p>Entre em contato pelo WhatsApp para receber as orientações de pagamento via Pix.</p></article><article class="card"><div class="num">PASSO 03</div><h3>Envie o comprovante</h3><p>Após o pagamento, envie o comprovante para conferência e ativação do acesso.</p></article></div>
+</div></section>
+<section id="duvidas"><div class="wrap"><div class="head"><div class="kicker">Ajuda</div><h2>Perguntas frequentes</h2></div><div class="faq">
+<details><summary>Como faço o pagamento?</summary><p>O pagamento é feito via Pix, com orientação pelo WhatsApp oficial. A ativação é manual após o envio e a conferência do comprovante.</p></details>
+<details><summary>Como funciona o aluguel?</summary><p>Os planos de teste, semanal e mensal dão acesso ao bot em grupo pelo período indicado na tabela.</p></details>
+<details><summary>Qual a diferença do VIP Grupo?</summary><p>O VIP Grupo libera recursos e comandos premium. Consulte o suporte para confirmar quais recursos estão incluídos no seu acesso.</p></details>
+<details><summary>O que o Plano Dono oferece?</summary><p>O Plano Dono inclui recursos de Dono permitidos e recursos VIP. Alguns comandos avançados são excluídos e o uso segue as condições informadas pelo suporte.</p></details>
+<details><summary>Onde consigo ajuda?</summary><p>Use o WhatsApp oficial para dúvidas sobre planos, ativação, funcionamento ou suporte.</p></details>
+</div></div></section>
+<section><div class="wrap"><div class="final"><div class="kicker">Pronto para começar?</div><h2>Leve o Snow Bot V10 para seu grupo</h2><p>Fale com o atendimento oficial, tire suas dúvidas e escolha seu plano.</p><a class="btn" href="https://wa.me/5514991023986?text=Quero%20contratar%20o%20Snow%20Bot%20V10.">Chamar no WhatsApp ↗</a></div></div></section>
+</main>
+<footer><div class="wrap foot"><div><strong>❄️ Snow Bot V10</strong><br>Mais de 1.000 comandos • Powered by Zyntra</div><div class="footlinks"><a href="https://wa.me/5514991023986" target="_blank" rel="noopener noreferrer">Suporte WhatsApp</a><a href="https://chat.whatsapp.com/IY3kTRolPtD62Yttjaf84g?mode=gi_t" target="_blank" rel="noopener noreferrer">Comunidade</a></div></div></footer>
+</body></html>
